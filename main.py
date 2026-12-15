@@ -45,8 +45,10 @@ Angle 1 wins: it is the only one where a named group must
 trade (crowded shorts covering), the thin pre-Christmas book
 explains why that flow travels far by Friday, and $47,238 is
 anchored to the breakdown shelf rather than a round number.
-The final line keeps a single dollar figure so the call is
-unambiguous to check after the print.
+Revision: the line now names the $43,675 flush level instead
+of just "the flush", trading the year for a checkable level
+so the reason is concrete against today's tape; the dated
+prediction figure stays the one number being called.
 """
 
 import os
@@ -54,7 +56,7 @@ import re
 import sys
 
 LINE = (
-    "Bitcoin $47,238 Friday Dec 18, 2026: the flush was bought back, "
+    "Bitcoin $47,238 Friday Dec 18: the $43,675 flush was bought back, "
     "so crowded shorts covering in thin pre-Christmas books squeeze "
     "it to the breakdown shelf."
 )
@@ -70,8 +72,10 @@ def check(line):
         raise ValueError("entry must be 1-159 characters, got %d" % len(line))
     if not re.search(r"\$\d{1,3}(,\d{3})+", line):
         raise ValueError("entry must carry an exact dollar figure")
-    if "Dec 18, 2026" not in line:
+    if "Friday Dec 18" not in line:
         raise ValueError("entry must name the Friday it prices")
+    if "$43,675" not in line:
+        raise ValueError("entry must name the flush level it prices from")
 
 
 def write_entry(line):
